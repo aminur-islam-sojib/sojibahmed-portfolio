@@ -71,19 +71,19 @@ export interface HeroStat {
 }
 
 export const SITE = {
-  name: "Kabir Sen",
-  initial: "K",
-  email: "kabir@yourdomain.com",
+  name: "Sojib Ahmed",
+  initial: "S",
+  email: "sojib@yourdomain.com",
   location: "Bengaluru, India",
   timezone: "Asia/Kolkata",
-  availability: "Kabir Sen · open to senior roles, Feb 2027",
+  availability: "Sojib Ahmed · open to senior roles, Feb 2027",
   contactNote:
     "Open to senior product design roles from Feb 2027, in Bengaluru or remote. I reply within a day.",
   credit:
     "A portfolio concept by @ux_by_ayush · Name, companies and numbers are fictional.",
-  copyright: "© 2026 Kabir Sen",
+  copyright: "© 2026 Sojib Ahmed",
   portrait: "/images/portrait.webp",
-  portraitAlt: "Kabir Sen, eyes closed, looking up",
+  portraitAlt: "Sojib Ahmed, eyes closed, looking up",
   roleWords: ["Designer", "Portfolio"] as const,
   wvDefault: 4,
 };

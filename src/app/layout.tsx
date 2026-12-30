@@ -29,9 +29,9 @@ const bgDisplay = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Kabir Sen — Product designer who ships code",
+  title: "Sojib Ahmed — Product designer who ships code",
   description:
-    "Kabir Sen designs fintech and commerce products and builds them in React. A portfolio concept by @ux_by_ayush.",
+    "Sojib Ahmed designs fintech and commerce products and builds them in React. A portfolio concept by @ux_by_ayush.",
 };
 
 export default function RootLayout({

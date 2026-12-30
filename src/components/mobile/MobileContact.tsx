@@ -14,7 +14,7 @@ export function MobileContact() {
         </h2>
         <div className="bt">
           <a className="btn" href={`mailto:${SITE.email}`}>
-            Email Kabir →
+            Email Sojib →
           </a>
           <a className="btn o" href="#">
             Book a call

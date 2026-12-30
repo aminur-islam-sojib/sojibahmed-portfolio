@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { FOOTER_WORK_LINKS, SITE, SOCIAL_LINKS } from "@/data/portfolio";
 import { clamp, easeOutCubic, lerp } from "@/lib/math";
 
-const LETTERS = "KABIR SEN".split("");
+const LETTERS = "SOJIB AHMED".split("");
 const AMP = [1.6, 0.5, 2.2, 0.9, 1.4, 1.9, 0.7, 1.2];
 
 function formatKolkataTime(): string {
