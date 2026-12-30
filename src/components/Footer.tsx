@@ -1,0 +1,111 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { FOOTER_WORK_LINKS, SITE, SOCIAL_LINKS } from "@/data/portfolio";
+import { clamp, easeOutCubic, lerp } from "@/lib/math";
+
+const LETTERS = "KABIR SEN".split("");
+const AMP = [1.6, 0.5, 2.2, 0.9, 1.4, 1.9, 0.7, 1.2];
+
+function formatKolkataTime(): string {
+  return new Date().toLocaleTimeString("en-IN", {
+    timeZone: SITE.timezone,
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+export function Footer() {
+  const fbigRef = useRef<HTMLDivElement>(null);
+  const [clock, setClock] = useState<string>("");
+
+  useEffect(() => {
+    setClock(formatKolkataTime());
+    const id = window.setInterval(() => {
+      setClock(formatKolkataTime());
+    }, 30000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const f = fbigRef.current;
+    if (!f) return;
+    const spans = Array.from(f.querySelectorAll<HTMLSpanElement>("span")).filter(
+      (s) => s.textContent && s.textContent.trim().length > 0
+    );
+
+    let rafId = 0;
+    const tick = () => {
+      const r = f.getBoundingClientRect();
+      const q = clamp(
+        1 - (r.bottom - window.innerHeight + 40) / (window.innerHeight * 0.75)
+      );
+      spans.forEach((s, i) => {
+        const k =
+          lerp(0.18, 1, easeOutCubic(q)) +
+          AMP[i % AMP.length] * Math.sin(q * Math.PI) * 0.55;
+        s.style.transform = `scaleY(${k.toFixed(3)})`;
+      });
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  return (
+    <footer>
+      <div className="fg">
+        <div>
+          <div className="fm">
+            {SITE.email}
+            <small>
+              {SITE.location} ·{" "}
+              <span suppressHydrationWarning>{clock}</span> local time
+            </small>
+          </div>
+        </div>
+
+        <div>
+          <h6>Work</h6>
+          {FOOTER_WORK_LINKS.map((l) => (
+            <a key={l.label} href={l.href}>
+              {l.label}
+            </a>
+          ))}
+        </div>
+
+        <div>
+          <h6>Elsewhere</h6>
+          {SOCIAL_LINKS.map((l) => (
+            <a key={l.label} href={l.href}>
+              {l.label}
+            </a>
+          ))}
+        </div>
+
+        <div>
+          <h6>Contact</h6>
+          <a href={`mailto:${SITE.email}`}>Email</a>
+          <a href="#">Resume (PDF)</a>
+          <a href="#">Book a call</a>
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+
+      <div className="fbig" ref={fbigRef} aria-label={SITE.name}>
+        {LETTERS.map((ch, idx) =>
+          ch === " " ? (
+            <span key={idx} style={{ width: "3vw" }} />
+          ) : (
+            <span key={idx}>{ch}</span>
+          )
+        )}
+      </div>
+
+      <div className="fbt">
+        <span>{SITE.credit}</span>
+        <span>{SITE.copyright}</span>
+      </div>
+    </footer>
+  );
+}
