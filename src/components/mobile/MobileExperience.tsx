@@ -9,7 +9,10 @@ export function MobileExperience() {
 
   const rows = [
     { label: "Role", html: r.role },
-    { label: "Company · Location", html: `${r.co} · ${r.city}` },
+    {
+      label: "Company · Location",
+      html: r.co === "BSc in CSE" ? r.city : `${r.co} · ${r.city}`,
+    },
     { label: "Duration", html: `${r.yr} · ${r.dur}` },
     { label: "About", html: r.about },
     { label: "Main project", html: r.mainProject },
@@ -19,7 +22,7 @@ export function MobileExperience() {
     <div className="mob" id="mxp">
       <div className="sec">
         <div className="sh">
-          <small>Experience · 2015 — now</small>
+          <small>Experience · {ROLES.length} roles</small>
           <h2>
             Where I’ve worked,
             <br />
@@ -35,8 +38,9 @@ export function MobileExperience() {
               className={`lg${i === active ? " on" : ""}`}
               aria-label={role.co}
               onClick={() => setActive(i)}
-              dangerouslySetInnerHTML={{ __html: role.logoSvg }}
-            />
+            >
+              <img src={role.logoSrc} alt={role.co} />
+            </button>
           ))}
         </div>
 
@@ -46,10 +50,9 @@ export function MobileExperience() {
               <img src={SITE.portrait} alt={SITE.name} />
             </div>
             <div className="ln" />
-            <div
-              className="lg"
-              dangerouslySetInnerHTML={{ __html: r.logoSvg }}
-            />
+            <div className="lg">
+              <img src={r.logoSrc} alt={r.co} />
+            </div>
           </div>
 
           <div className="e5r" key={r.co}>

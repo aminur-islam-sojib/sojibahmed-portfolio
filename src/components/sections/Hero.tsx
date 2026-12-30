@@ -171,7 +171,7 @@ export function Hero() {
             >
               <path d="M3 13l3 0 7-7-3-3-7 7z" />
             </svg>
-            Designer
+            Developer
           </button>
 
           <button

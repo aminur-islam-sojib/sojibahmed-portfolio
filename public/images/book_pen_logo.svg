@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 80 349 240" width="698" height="480">
+  <defs>
+    <!-- Outer gray book cover vertical gradient -->
+    <linearGradient id="coverGrad" x1="0" y1="128" x2="0" y2="302" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#dfe3e6" />
+      <stop offset="25%" stop-color="#b7b6bc" />
+      <stop offset="55%" stop-color="#838287" />
+      <stop offset="85%" stop-color="#484347" />
+      <stop offset="100%" stop-color="#3a3a3a" />
+    </linearGradient>
+
+    <!-- Main book & nib vertical maroon-to-gray gradient -->
+    <linearGradient id="maroonGrad" x1="0" y1="97" x2="0" y2="302" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#787475" />
+      <stop offset="20%" stop-color="#6e5159" />
+      <stop offset="45%" stop-color="#653244" />
+      <stop offset="72%" stop-color="#5e1537" />
+      <stop offset="100%" stop-color="#5b0830" />
+    </linearGradient>
+  </defs>
+
+  <g shape-rendering="geometricPrecision">
+    <!-- Left outer gray cover & bottom curved base -->
+    <path fill="url(#coverGrad)" d="
+      M 39,130
+      C 45,129 52,128.5 58,128
+      L 58,283.5
+      C 95,283.5 130,287 162,293
+      C 120,293 78,297 39,302.5
+      Z
+    " />
+
+    <!-- Right outer gray cover & bottom curved base (exact mirror across x=198.5) -->
+    <path fill="url(#coverGrad)" d="
+      M 358,130
+      C 352,129 345,128.5 339,128
+      L 339,283.5
+      C 302,283.5 267,287 235,293
+      C 277,293 319,297 358,302.5
+      Z
+    " />
+
+    <!-- Main maroon-to-gray open book forming the fountain pen nib negative space -->
+    <path fill="url(#maroonGrad)" d="
+      M 58,97.5
+      C 95,95.5 138,98 171.5,110
+      C 167,138 159,168 148.5,195
+      C 169,218 184,248 195.5,282
+      L 201.5,282
+      C 213,248 228,218 248.5,195
+      C 238,168 230,138 225.5,110
+      C 259,98 302,95.5 339,97.5
+      L 339,274.5
+      C 295,274.5 239,277.5 198.5,302
+      C 158,277.5 102,274.5 58,274.5
+      Z
+    " />
+
+    <!-- Fountain pen nib breather hole and slit -->
+    <circle cx="198.5" cy="218.5" r="10.8" fill="url(#maroonGrad)" />
+    <rect x="196.7" y="226" width="3.6" height="56" fill="url(#maroonGrad)" />
+  </g>
+</svg>

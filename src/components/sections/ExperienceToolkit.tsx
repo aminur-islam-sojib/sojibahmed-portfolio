@@ -183,7 +183,7 @@ export function ExperienceToolkit() {
       const r = ROLES[i];
       const vals = [
         r.role + (r.type === "Education" ? " · Student" : ""),
-        `${r.co === "B.Des" ? "Design school" : r.co} · ${r.city}`,
+        `${r.co === "BSc in CSE" ? "University of Scholars" : `${r.co} · ${r.city}`}`,
         `${r.yr} · ${r.dur}`,
         r.about,
         r.mainProject,
@@ -364,7 +364,12 @@ export function ExperienceToolkit() {
       xp.style.pointerEvents = xq > 0.5 ? "auto" : "none";
 
       if (Date.now() - xlockRef.current > 2500) {
-        setRole(Math.min(5, Math.floor(seg(p, 0.45, 0.98) * 6)));
+        setRole(
+          Math.min(
+            ROLES.length - 1,
+            Math.floor(seg(p, 0.45, 0.98) * ROLES.length)
+          )
+        );
       }
       if (xq > 0) drawCurves();
       xbar.style.width = `${seg(p, 0.45, 0.98) * 100}%`;
@@ -513,10 +518,9 @@ export function ExperienceToolkit() {
             {ROLES.map((r) => (
               <div key={r.co} className="xlt">
                 <span className="ty">{r.type}</span>
-                <div
-                  className="lgm"
-                  dangerouslySetInnerHTML={{ __html: r.logoSvg }}
-                />
+                <div className="lgm">
+                  <img src={r.logoSrc} alt={r.co} />
+                </div>
                 <span className="nm">{r.co}</span>
               </div>
             ))}
