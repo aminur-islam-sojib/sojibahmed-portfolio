@@ -61,7 +61,7 @@ export function Contact() {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, []); 
 
   return (
     <section id="contact" ref={secRef}>
