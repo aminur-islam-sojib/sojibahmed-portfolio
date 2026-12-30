@@ -74,13 +74,13 @@ export const SITE = {
   name: "Sojib Ahmed",
   initial: "S",
   email: "sojib@yourdomain.com",
-  location: "Bengaluru, India",
-  timezone: "Asia/Kolkata",
-  availability: "Sojib Ahmed · open to senior roles, Feb 2027",
+  location: "Dhaka, Bangladesh",
+  timezone: "Asia/Dhaka",
+  availability: "Sojib Ahmed · Open to remote full-stack roles, Feb 2027",
   contactNote:
-    "Open to senior product design roles from Feb 2027, in Bengaluru or remote. I reply within a day.",
+    "Open to senior product design roles from Feb 2027, in Dhaka or remote. I reply within a day.",
   credit:
-    "A portfolio concept by @ux_by_ayush · Name, companies and numbers are fictional.",
+    "Open to senior product design roles from Feb 2027, in Dhaka or remote. I reply within a day.",
   copyright: "© 2026 Sojib Ahmed",
   portrait: "/images/portrait.webp",
   portraitAlt: "Sojib Ahmed, eyes closed, looking up",
@@ -89,9 +89,9 @@ export const SITE = {
 };
 
 export const HERO_STATS: HeroStat[] = [
-  { value: "6", label: "teams" },
-  { value: "12", label: "products shipped" },
-  { value: "3×", label: "best usage lift" },
+  // { value: "6", label: "teams" },
+  { value: "65+", label: "products shipped" },
+  // { value: "3×", label: "best usage lift" },
 ];
 
 export const HERO_CHIPS: HeroChip[] = [
@@ -100,7 +100,7 @@ export const HERO_CHIPS: HeroChip[] = [
     className: "c1",
     delay: ".6s",
     glyph: "✦",
-    label: "Figma → React",
+    label: "Fronetend + Backend",
   },
   {
     id: "shipping",
@@ -108,14 +108,14 @@ export const HERO_CHIPS: HeroChip[] = [
     delay: ".75s",
     glyph: "",
     isGreenDot: true,
-    label: "Shipping weekly",
+    label: "Open to work",
   },
   {
     id: "loved",
     className: "c3",
     delay: ".9s",
     glyph: "★",
-    label: "Loved by 6 teams",
+    label: "Loved by 14 Clients",
   },
 ];
 

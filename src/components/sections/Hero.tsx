@@ -218,9 +218,9 @@ export function Hero() {
             style={{ "--hd": ".25s" } as React.CSSProperties}
           >
             <h1>
-              I design it in Figma.
+              I build it in Next.js.
               <br />
-              <span>I ship it in React.</span>
+              <span>From UI to database.</span>
             </h1>
             <div className="hav">
               <i />
