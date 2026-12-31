@@ -169,19 +169,20 @@ export const PROJECTS: Project[] = [
     href: "/case-study/mashjid-hisab",
   },
   {
-    id: "pulsewren-booking",
-    color: "#2F55FF",
-    gradient: ["#8CA2FF", "#0F2AB8", "#2443E0"],
-    title: "Pulsewren booking",
-    category: "Health",
-    platform: "Mobile",
-    year: "2020",
-    status: "Beta",
-    description: "Clinic booking for patients who would rather not call.",
-    metric: "2 min",
-    metricLabel: "Average booking time",
-    image: "/images/work-4.webp",
-    href: "#",
+    id: "stylqo",
+    color: "#3A2213",
+    gradient: ["#9C7A63", "#20120A", "#3A2213"],
+    title: "STYLQO",
+    category: "eCommerce",
+    platform: "Web · Store + Admin",
+    year: "2026",
+    status: "Live · In progress",
+    description:
+      "Cash-on-Delivery apparel storefront and operations dashboard built for Bangladesh retail.",
+    metric: "18 models",
+    metricLabel: "7-state COD pipeline",
+    image: "/images/stylqo/cover.webp",
+    href: "/case-study/stylqo",
   },
   {
     id: "plumepay-design-system",
@@ -561,7 +562,7 @@ export const FOOTER_WORK_LINKS = [
   { label: "DayBook", href: "/case-study/daybook" },
   { label: "DriveSync", href: "/case-study/drivesync" },
   { label: "Mashjid Hisab", href: "/case-study/mashjid-hisab" },
-  { label: "Pulsewren booking", href: "#work" },
+  { label: "STYLQO", href: "/case-study/stylqo" },
 ];
 
 export const NAV_ITEMS = [
