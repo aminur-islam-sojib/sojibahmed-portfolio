@@ -519,7 +519,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
         {study.decisions && (
           <section className="cs-section">
             <motion.div className="cs-section-head" {...reveal}>
-              <div className="cs-kicker">04 · Key decisions</div>
+              <div className="cs-kicker">{study.deepDives ? "Key decisions" : "04 · Key decisions"}</div>
               <div>
                 <h2 className="cs-h2">
                   Every dependency had to <span>earn its bytes.</span>

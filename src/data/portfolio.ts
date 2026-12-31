@@ -153,19 +153,20 @@ export const PROJECTS: Project[] = [
     href: "/case-study/drivesync",
   },
   {
-    id: "metricove-dashboard",
-    color: "#0B7D56",
-    gradient: ["#3FD49A", "#044A31", "#0A6A48"],
-    title: "Metricove dashboard",
-    category: "SaaS analytics",
-    platform: "Web",
-    year: "2021",
-    status: "Shipped",
-    description: "A dashboard operations teams can read in ten seconds.",
-    metric: "3×",
-    metricLabel: "Weekly active users",
-    image: "/images/work-3.webp",
-    href: "#",
+    id: "mashjid-hisab",
+    color: "#0A6B4D",
+    gradient: ["#36B88C", "#053F2D", "#0A6B4D"],
+    title: "Mashjid Hisab",
+    category: "FinTech",
+    platform: "Web · Multi-tenant",
+    year: "2026",
+    status: "Live",
+    description:
+      "Multi-tenant mosque accounting with dual-control approvals, restricted funds, and public receipt verification.",
+    metric: "28 models",
+    metricLabel: "6 financial invariants",
+    image: "/images/mashjid-hisab/cover.webp",
+    href: "/case-study/mashjid-hisab",
   },
   {
     id: "pulsewren-booking",
@@ -559,7 +560,7 @@ export const SOCIAL_LINKS = [
 export const FOOTER_WORK_LINKS = [
   { label: "DayBook", href: "/case-study/daybook" },
   { label: "DriveSync", href: "/case-study/drivesync" },
-  { label: "Metricove", href: "#work" },
+  { label: "Mashjid Hisab", href: "/case-study/mashjid-hisab" },
   { label: "Pulsewren booking", href: "#work" },
 ];
 
