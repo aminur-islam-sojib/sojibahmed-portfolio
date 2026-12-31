@@ -161,7 +161,7 @@
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  background: #FFF1E8;
+  background: var(--cs-showcase-bg, #FFF1E8);
   aspect-ratio: 16 / 10;
 }
 .cs-showcase-inner img {
@@ -772,5 +772,285 @@
   }
   .cs-gallery-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Architecture Flow (DriveSync) */
+.cs-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 36px;
+}
+.cs-arch-node {
+  background: #fff;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.cs-arch-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cs-arch-step em {
+  font: 500 11px var(--font-jm), ui-monospace, monospace;
+  font-style: normal;
+  color: var(--cs-acc, #1D5EE6);
+  background: var(--cs-acc-soft, #EBF2FF);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.cs-arch-arrow {
+  font-size: 16px;
+  color: var(--mut2);
+}
+.cs-arch-node h3 {
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.cs-arch-stack {
+  margin-top: 5px;
+  font: 400 11px var(--font-jm), ui-monospace, monospace;
+  color: var(--mut2);
+}
+.cs-arch-node p {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--mut);
+}
+
+/* Interactive Light / Dark Theme Switcher */
+.cs-theme-compare {
+  margin-top: 36px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.cs-theme-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.cs-theme-bar p {
+  font-size: 13.5px;
+  color: var(--mut);
+  max-width: 52ch;
+}
+.cs-theme-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.cs-theme-toggle button {
+  position: relative;
+  z-index: 1;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mut);
+  transition: color 0.3s;
+}
+.cs-theme-toggle button.on {
+  color: #fff;
+}
+.cs-theme-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+/* Browser Frame (Desktop Web App Galleries) */
+.cs-browser-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #F4F7FC;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background 0.3s;
+}
+.cs-browser-frame.dark {
+  background: #14171F;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.cs-browser-frame.compact {
+  border-radius: 14px;
+}
+.cs-browser-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+}
+.cs-browser-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D6D3CB;
+}
+.cs-browser-dots i:nth-child(1) { background: #EF5F56; }
+.cs-browser-dots i:nth-child(2) { background: #F4BE4F; }
+.cs-browser-dots i:nth-child(3) { background: #62C554; }
+.cs-browser-screen {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #fff;
+}
+.cs-browser-frame.dark .cs-browser-screen {
+  background: #0B0D12;
+}
+.cs-browser-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cs-desktop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+.cs-desktop-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 24px;
+  padding: 14px 14px 20px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s;
+}
+.cs-desktop-card.wide {
+  grid-column: 1 / -1;
+}
+.cs-desktop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 0 0 1px #D5D2CA, 0 24px 48px -28px rgba(0, 0, 0, 0.28);
+}
+
+/* Deep Dive Cards */
+.cs-deep-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+.cs-deep-card {
+  background: #fff;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.cs-deep-card em {
+  display: inline-block;
+  font: 500 10.5px var(--font-jm), ui-monospace, monospace;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cs-acc, #1D5EE6);
+  background: var(--cs-acc-soft, #EBF2FF);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.cs-deep-card h3 {
+  margin-top: 14px;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.cs-deep-card p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mut);
+}
+
+/* Next Case Study Card */
+.cs-next-card {
+  margin-top: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s;
+}
+.cs-next-card:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px var(--ink), 0 18px 40px -24px rgba(0, 0, 0, 0.25);
+}
+.cs-next-card small {
+  font: 500 10.5px var(--font-jm), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mut2);
+}
+.cs-next-card h3 {
+  margin-top: 6px;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.cs-next-card p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--mut);
+  max-width: 56ch;
+}
+.cs-next-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex: none;
+  transition: background 0.25s, color 0.25s;
+}
+.cs-next-card:hover .cs-next-arrow {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 980px) {
+  .cs-arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cs-deep-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-arch-grid,
+  .cs-desktop-grid {
+    grid-template-columns: 1fr;
+  }
+  .cs-desktop-card.wide {
+    grid-column: auto;
+  }
+  .cs-arch-arrow {
+    display: none;
+  }
+  .cs-next-card {
+    padding: 22px;
   }
 }

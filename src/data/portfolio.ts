@@ -137,19 +137,20 @@ export const PROJECTS: Project[] = [
     href: "/case-study/daybook",
   },
   {
-    id: "basketra-checkout",
-    color: "#C93712",
-    gradient: ["#FF8A5C", "#7A1C06", "#B42E0E"],
-    title: "Basketra checkout",
-    category: "Commerce",
-    platform: "Web + app",
-    year: "2023",
-    status: "Shipped",
-    description: "Cut checkout from five steps to two for repeat buyers.",
-    metric: "+18%",
-    metricLabel: "Checkout conversion",
-    image: "/images/work-2.webp",
-    href: "#",
+    id: "drivesync",
+    color: "#1D5EE6",
+    gradient: ["#6B9EFF", "#0C2D7A", "#1D5EE6"],
+    title: "DriveSync",
+    category: "Full-stack",
+    platform: "Web + Self-host",
+    year: "2026",
+    status: "Open source",
+    description:
+      "Connect multiple Google Drive accounts and S3 storage into one unified file manager.",
+    metric: "9 accounts",
+    metricLabel: "Unified storage pool",
+    image: "/images/drivesync/cover.webp",
+    href: "/case-study/drivesync",
   },
   {
     id: "metricove-dashboard",
@@ -557,7 +558,7 @@ export const SOCIAL_LINKS = [
 
 export const FOOTER_WORK_LINKS = [
   { label: "DayBook", href: "/case-study/daybook" },
-  { label: "Basketra checkout", href: "#work" },
+  { label: "DriveSync", href: "/case-study/drivesync" },
   { label: "Metricove", href: "#work" },
   { label: "Pulsewren booking", href: "#work" },
 ];
