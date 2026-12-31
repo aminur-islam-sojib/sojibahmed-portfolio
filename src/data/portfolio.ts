@@ -121,20 +121,20 @@ export const HERO_CHIPS: HeroChip[] = [
 
 export const PROJECTS: Project[] = [
   {
-    id: "plumepay-kyc",
-    color: "#5B3DF5",
-    gradient: ["#9A86FF", "#2A16A8", "#4A2FE0"],
-    title: "Plumepay KYC",
+    id: "daybook",
+    color: "#F2541B",
+    gradient: ["#FF8A5C", "#8F2504", "#D94510"],
+    title: "DayBook",
     category: "Fintech",
-    platform: "Mobile",
-    year: "2025",
-    status: "Shipped",
+    platform: "Android",
+    year: "2026",
+    status: "Open source",
     description:
-      "Rebuilt identity checks so new users finish sign-up in one sitting.",
-    metric: "41% → 26%",
-    metricLabel: "KYC drop-off",
-    image: "/images/work-1.webp",
-    href: "#",
+      "Rebuilt an offline expense tracker from React Native into native Kotlin & Jetpack Compose.",
+    metric: "35 → 1.74 MB",
+    metricLabel: "Release APK (−95%)",
+    image: "/images/daybook/cover.webp",
+    href: "/case-study/daybook",
   },
   {
     id: "basketra-checkout",
@@ -556,7 +556,7 @@ export const SOCIAL_LINKS = [
 ];
 
 export const FOOTER_WORK_LINKS = [
-  { label: "Plumepay KYC", href: "#work" },
+  { label: "DayBook", href: "/case-study/daybook" },
   { label: "Basketra checkout", href: "#work" },
   { label: "Metricove", href: "#work" },
   { label: "Pulsewren booking", href: "#work" },

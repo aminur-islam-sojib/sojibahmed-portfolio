@@ -1,15 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { MOBILE_NAV_ITEMS, NAV_ITEMS, SITE } from "@/data/portfolio";
 import { sectionProgress } from "@/lib/math";
 
 export function Header() {
-  const [active, setActive] = useState<string>("home");
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isCaseStudy = pathname.startsWith("/case-study");
+  const [active, setActive] = useState<string>(isCaseStudy ? "work" : "home");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    if (!isHome) {
+      setActive(isCaseStudy ? "work" : "");
+      return;
+    }
+
     let rafId = 0;
 
     const updateSpy = () => {
@@ -33,13 +43,14 @@ export function Header() {
 
     rafId = requestAnimationFrame(updateSpy);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [isHome, isCaseStudy]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     id: string,
     href: string
   ) => {
+    if (!isHome) return;
     if (id === "skills") {
       e.preventDefault();
       const s = document.getElementById("idea");
@@ -58,25 +69,27 @@ export function Header() {
     }
   };
 
+  const resolveHref = (href: string) => (isHome ? href : `/${href}`);
+
   return (
     <>
       <header className="hd">
-        <a
+        <Link
           className="brand"
-          href="#home"
+          href={resolveHref("#home")}
           onClick={(e) => handleNavClick(e, "home", "#home")}
         >
           <b>{SITE.initial}</b>
           {SITE.name}
-        </a>
+        </Link>
 
         <nav className="nav" aria-label="Primary">
           {NAV_ITEMS.map((item) => {
             const isActive = active === item.id;
             return (
-              <a
+              <Link
                 key={item.id}
-                href={item.href}
+                href={resolveHref(item.href)}
                 data-t={item.id}
                 className={isActive ? "on" : undefined}
                 onClick={(e) => handleNavClick(e, item.id, item.href)}
@@ -93,19 +106,19 @@ export function Header() {
                   />
                 )}
                 {item.label}
-              </a>
+              </Link>
             );
           })}
         </nav>
 
-        <a
+        <Link
           className="cta"
-          href="#contact"
+          href={resolveHref("#contact")}
           onClick={(e) => handleNavClick(e, "contact", "#contact")}
         >
           <i />
           Let’s talk
-        </a>
+        </Link>
 
         <button
           className="mb"
@@ -119,13 +132,13 @@ export function Header() {
 
       <div className={`mm${menuOpen ? " on" : ""}`} aria-hidden={!menuOpen}>
         {MOBILE_NAV_ITEMS.map((item) => (
-          <a
+          <Link
             key={item.href}
-            href={item.href}
+            href={resolveHref(item.href)}
             onClick={() => setMenuOpen(false)}
           >
             {item.label}
-          </a>
+          </Link>
         ))}
       </div>
     </>

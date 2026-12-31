@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PROJECTS } from "@/data/portfolio";
 
 export function MobileWork() {
@@ -5,7 +6,7 @@ export function MobileWork() {
     <div className="mob" id="mwork">
       <div className="sec">
         <div className="sh">
-          <small>Selected work · 6 projects</small>
+          <small>Selected work · {PROJECTS.length} projects</small>
           <h2>
             Six products,
             <br />
@@ -34,7 +35,17 @@ export function MobileWork() {
                   </div>
                   <h3>{p.title}</h3>
                 </div>
-                <span className="go">→</span>
+                {p.href.startsWith("/") ? (
+                  <Link
+                    href={p.href}
+                    className="go"
+                    aria-label={`Read ${p.title} case study`}
+                  >
+                    →
+                  </Link>
+                ) : (
+                  <span className="go">→</span>
+                )}
               </div>
             </div>
           ))}

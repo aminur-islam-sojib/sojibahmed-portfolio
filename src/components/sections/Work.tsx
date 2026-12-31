@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { PROJECTS, SITE } from "@/data/portfolio";
 import { clamp, isMobileViewport, sectionProgress, seg } from "@/lib/math";
 
@@ -301,7 +302,7 @@ export function Work() {
                     <h4>{proj.title}</h4>
                     <p>{proj.description}</p>
                   </div>
-                  <a className="go" href={proj.href}>
+                  <Link className="go" href={proj.href}>
                     Read the case study{" "}
                     <svg
                       viewBox="0 0 16 16"
@@ -314,7 +315,7 @@ export function Work() {
                     >
                       <path d="M3 8h10M9 4l4 4-4 4" />
                     </svg>
-                  </a>
+                  </Link>
                 </div>
               </article>
             ))}
