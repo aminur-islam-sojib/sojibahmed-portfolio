@@ -185,20 +185,20 @@ export const PROJECTS: Project[] = [
     href: "/case-study/stylqo",
   },
   {
-    id: "plumepay-design-system",
-    color: "#141414",
-    gradient: ["#5A5A5A", "#000", "#161616"],
-    title: "Plumepay design system",
-    category: "Design system",
-    platform: "Figma + React",
-    year: "2025",
-    status: "Live",
+    id: "voice-typer",
+    color: "#5B4AE6",
+    gradient: ["#38BDF8", "#11102A", "#7C3AED"],
+    title: "Voice Typer",
+    category: "Desktop · Rust",
+    platform: "Linux (Tauri v2)",
+    year: "2026",
+    status: "Live · Open source",
     description:
-      "One source of truth for 140 components, in Figma and in code.",
-    metric: "−40%",
-    metricLabel: "UI bugs per release",
-    image: "/images/work-5.webp",
-    href: "#",
+      "100% offline English & বাংলা voice typing for Linux powered by Tauri v2, Rust, and TinyASR.",
+    metric: "13× faster",
+    metricLabel: "3.25 MiB .deb installer",
+    image: "/images/voice-typer/cover.webp",
+    href: "/case-study/voice-typer",
   },
   {
     id: "dabbawise",
@@ -563,6 +563,7 @@ export const FOOTER_WORK_LINKS = [
   { label: "DriveSync", href: "/case-study/drivesync" },
   { label: "Mashjid Hisab", href: "/case-study/mashjid-hisab" },
   { label: "STYLQO", href: "/case-study/stylqo" },
+  { label: "Voice Typer", href: "/case-study/voice-typer" },
 ];
 
 export const NAV_ITEMS = [
