@@ -16,6 +16,7 @@ export function Header() {
 
   useEffect(() => {
     if (!isHome) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActive(isCaseStudy ? "work" : "");
       return;
     }
@@ -23,6 +24,7 @@ export function Header() {
     let rafId = 0;
 
     const updateSpy = () => {
+      rafId = 0;
       let current = "home";
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(
@@ -38,11 +40,21 @@ export function Header() {
         current = item.id;
       }
       setActive((prev) => (prev === current ? prev : current));
+    };
+
+    const schedule = () => {
+      if (rafId) return;
       rafId = requestAnimationFrame(updateSpy);
     };
 
-    rafId = requestAnimationFrame(updateSpy);
-    return () => cancelAnimationFrame(rafId);
+    updateSpy();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [isHome, isCaseStudy]);
 
   const handleNavClick = (

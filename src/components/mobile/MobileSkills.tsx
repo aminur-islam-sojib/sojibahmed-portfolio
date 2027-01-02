@@ -64,7 +64,12 @@ export function MobileSkills() {
 
     let lastIdx = 0;
     let rafId = 0;
+    let isVisible = false;
     const loop = (tm: number) => {
+      if (!isVisible || stage.offsetParent === null) {
+        rafId = 0;
+        return;
+      }
       ics.forEach((el, i) => {
         const outer = i < 10;
         const n = outer ? 10 : 6;
@@ -86,9 +91,24 @@ export function MobileSkills() {
 
       rafId = requestAnimationFrame(loop);
     };
-    rafId = requestAnimationFrame(loop);
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((e) => e.isIntersecting);
+        if (isVisible && !rafId && stage.offsetParent !== null) {
+          rafId = requestAnimationFrame(loop);
+        } else if (!isVisible && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: "100px 0px" }
+    );
+    io.observe(stage);
 
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      io.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const t = TOOLS[active];

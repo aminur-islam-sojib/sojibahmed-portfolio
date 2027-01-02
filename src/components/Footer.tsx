@@ -21,6 +21,7 @@ export function Footer() {
   const [clock, setClock] = useState<string>("");
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setClock(formatDhakaTime());
     const id = window.setInterval(() => {
       setClock(formatDhakaTime());
@@ -36,7 +37,9 @@ export function Footer() {
     );
 
     let rafId = 0;
-    const tick = () => {
+    let isVisible = false;
+    const render = () => {
+      rafId = 0;
       const r = f.getBoundingClientRect();
       const q = clamp(
         1 - (r.bottom - window.innerHeight + 40) / (window.innerHeight * 0.75)
@@ -47,10 +50,28 @@ export function Footer() {
           AMP[i % AMP.length] * Math.sin(q * Math.PI) * 0.55;
         s.style.transform = `scaleY(${k.toFixed(3)})`;
       });
-      rafId = requestAnimationFrame(tick);
     };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const schedule = () => {
+      if (!isVisible || rafId) return;
+      rafId = requestAnimationFrame(render);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((e) => e.isIntersecting);
+        if (isVisible) schedule();
+      },
+      { rootMargin: "200px 0px" }
+    );
+    io.observe(f);
+    render();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleBackToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {

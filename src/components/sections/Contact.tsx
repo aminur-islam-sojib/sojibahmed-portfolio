@@ -34,7 +34,9 @@ export function Contact() {
     const wordEls = Array.from(ch.querySelectorAll<HTMLElement>(".w"));
 
     let rafId = 0;
-    const tick = () => {
+    let isVisible = false;
+    const render = () => {
+      rafId = 0;
       const r = sec.getBoundingClientRect();
       if (r.bottom >= 0 && r.top <= window.innerHeight) {
         const p = sectionProgress(sec);
@@ -56,11 +58,28 @@ export function Contact() {
         cav.style.transform = `translateX(-50%) scale(${0.7 + 0.3 * cq})`;
         cso.style.opacity = String(seg(p, 0.5, 0.7));
       }
-      rafId = requestAnimationFrame(tick);
     };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const schedule = () => {
+      if (!isVisible || rafId) return;
+      rafId = requestAnimationFrame(render);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((e) => e.isIntersecting);
+        if (isVisible) schedule();
+      },
+      { rootMargin: "200px 0px" }
+    );
+    io.observe(sec);
+    render();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []); 
 
   return (

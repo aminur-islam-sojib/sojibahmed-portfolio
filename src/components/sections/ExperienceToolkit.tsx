@@ -397,13 +397,31 @@ export function ExperienceToolkit() {
         icosBox.style.opacity = "";
       }
 
-      rafId = requestAnimationFrame(tick);
+      rafId = 0;
     };
 
-    rafId = requestAnimationFrame(tick);
+    let isVisible = false;
+    const schedule = () => {
+      if (!isVisible || rafId) return;
+      rafId = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((e) => e.isIntersecting);
+        if (isVisible) schedule();
+      },
+      { rootMargin: "250px 0px" }
+    );
+    io.observe(sec);
+    tick();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
     return () => {
-      cancelAnimationFrame(rafId);
+      io.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
       window.removeEventListener("resize", onResize);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 

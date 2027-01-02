@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { getCaseStudy,  type CaseStudy } from "@/data/case-studies";
+import { getCaseStudy, type CaseStudy } from "@/data/case-studies";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyRail } from "./CaseStudyRail";
 import { CaseStudyGallery } from "./CaseStudyGallery";
