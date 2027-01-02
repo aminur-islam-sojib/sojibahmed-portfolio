@@ -72,27 +72,27 @@ export function Hero() {
     document.fonts.ready.then(() => swapWord(0, true));
     window.addEventListener("resize", fit);
 
-    // Scroll parallax + fade for big word and overlay
-    const onScroll = () => {
+    // Scroll parallax + fade for big word and overlay (single throttled rAF)
+    let rafId = 0;
+    const renderHero = () => {
+      rafId = 0;
       const p = sectionProgress(secRef.current);
       bw.style.transform = `translateY(${p * -18}vh) scale(${1 - p * 0.08})`;
       bw.style.opacity = String(1 - p * 1.2);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    let rafId = 0;
-    const tick = () => {
-      const p = sectionProgress(secRef.current);
       const hlay = hlayRef.current;
       if (hlay) {
         const f = 1 - seg(p, 0.15, 0.55);
         hlay.style.opacity = String(f);
         hlay.style.translate = `0 ${-p * 120}px`;
       }
-      rafId = requestAnimationFrame(tick);
     };
-    rafId = requestAnimationFrame(tick);
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(renderHero);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    renderHero();
 
     // Auto-switch at 1.5s, then cycle every 2.8s until user interaction or scroll > 0.6
     let intervalId: number | undefined;
@@ -123,6 +123,7 @@ export function Hero() {
     return () => {
       window.removeEventListener("resize", fit);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       window.clearTimeout(firstTimer);
       if (intervalId !== undefined) window.clearInterval(intervalId);
       cancelAnimationFrame(rafId);
@@ -161,7 +162,7 @@ export function Hero() {
                 }}
               />
             )}
-           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-terminal preview-icon"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg>
+           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-square-terminal preview-icon"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg>
             Developer
           </button>
 

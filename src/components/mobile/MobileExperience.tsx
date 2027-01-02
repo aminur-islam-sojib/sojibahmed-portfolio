@@ -3,19 +3,29 @@
 import { useState } from "react";
 import { ROLES, SITE } from "@/data/portfolio";
 
+function renderFormattedText(value: string) {
+  const match = value.match(/^<b>(.*?)<\/b>\s*(.*)$/);
+  if (!match) return value;
+  return (
+    <>
+      <b>{match[1]}</b> {match[2]}
+    </>
+  );
+}
+
 export function MobileExperience() {
   const [active, setActive] = useState(0);
   const r = ROLES[active];
 
   const rows = [
-    { label: "Role", html: r.role },
+    { label: "Role", value: r.role },
     {
       label: "Company · Location",
-      html: r.co === "BSc in CSE" ? r.city : `${r.co} · ${r.city}`,
+      value: r.co === "BSc in CSE" ? r.city : `${r.co} · ${r.city}`,
     },
-    { label: "Duration", html: `${r.yr} · ${r.dur}` },
-    { label: "About", html: r.about },
-    { label: "Main project", html: r.mainProject },
+    { label: "Duration", value: `${r.yr} · ${r.dur}` },
+    { label: "About", value: r.about },
+    { label: "Main project", value: r.mainProject },
   ];
 
   return (
@@ -62,10 +72,7 @@ export function MobileExperience() {
                 style={{ animationDelay: `${idx * 60}ms` }}
               >
                 <span className="k">{row.label}</span>
-                <p
-                  className="ab"
-                  dangerouslySetInnerHTML={{ __html: row.html }}
-                />
+                <p className="ab">{renderFormattedText(row.value)}</p>
               </div>
             ))}
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { PROJECTS, SITE } from "@/data/portfolio";
 import { clamp, isMobileViewport, sectionProgress, seg } from "@/lib/math";
 
@@ -208,11 +209,31 @@ export function Work() {
           e.style.pointerEvents = ad < 0.5 ? "auto" : "none";
         });
       }
-      rafId = requestAnimationFrame(tick);
+      rafId = 0;
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    let isVisible = false;
+    const schedule = () => {
+      if (!isVisible || rafId) return;
+      rafId = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((e) => e.isIntersecting);
+        if (isVisible) schedule();
+      },
+      { rootMargin: "250px 0px" }
+    );
+    io.observe(sec);
+    tick();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const jumpToProject = (index: number) => {
@@ -233,7 +254,7 @@ export function Work() {
     <section id="work" ref={secRef} data-wv={SITE.wvDefault}>
       <div className="stk" ref={stkRef}>
         <div id="ww" ref={wwRef}>
-          <h2 className="wh" ref={whRef}>
+          <h2 className="wh capitalize" ref={whRef}>
             Selected work
           </h2>
           <p className="wsub">
@@ -301,7 +322,7 @@ export function Work() {
                     <h4>{proj.title}</h4>
                     <p>{proj.description}</p>
                   </div>
-                  <a className="go" href={proj.href}>
+                  <Link className="go" href={proj.href}>
                     Read the case study{" "}
                     <svg
                       viewBox="0 0 16 16"
@@ -314,7 +335,7 @@ export function Work() {
                     >
                       <path d="M3 8h10M9 4l4 4-4 4" />
                     </svg>
-                  </a>
+                  </Link>
                 </div>
               </article>
             ))}
