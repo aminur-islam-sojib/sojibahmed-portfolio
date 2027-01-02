@@ -93,7 +93,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h6>Work</h6>
+          <h3>Work</h3>
           {FOOTER_WORK_LINKS.map((l) => (
             <Link key={l.label} href={l.href}>
               {l.label}
@@ -102,7 +102,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h6>Elsewhere</h6>
+          <h3>Elsewhere</h3>
           {SOCIAL_LINKS.map((l) =>
             l.href.startsWith("http") ? (
               <a
@@ -122,7 +122,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h6>Contact</h6>
+          <h3>Contact</h3>
           <a href={`mailto:${SITE.email}`}>Email</a>
           <a href="#">Resume (PDF)</a>
           <a href="#">Book a call</a>

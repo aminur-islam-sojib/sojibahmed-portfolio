@@ -705,7 +705,7 @@
   content: "·";
   margin-right: 8px;
 }
-.wk h4 {
+.wk h3 {
   font-weight: 500;
   font-size: 28px;
   letter-spacing: -0.04em;
@@ -1362,7 +1362,7 @@ footer {
   grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 40px;
 }
-.fg h6 {
+.fg h3 {
   font: 500 11px var(--font-jm), monospace;
   letter-spacing: 0.06em;
   text-transform: uppercase;

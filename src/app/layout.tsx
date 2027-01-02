@@ -36,6 +36,9 @@ export const metadata: Metadata = {
   },
   description:
     "Aminur Islam Sojib (Sojib Ahmed) builds full-stack web apps, fintech platforms, eCommerce systems, and native desktop & Android software in Dhaka, Bangladesh.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     url: "https://sojibahmed.xyz",
@@ -43,14 +46,12 @@ export const metadata: Metadata = {
     title: "Sojib Ahmed — Full-Stack Web & App Developer",
     description:
       "Full-stack web apps, fintech platforms, eCommerce systems, and native desktop & Android software.",
-    images: [{ url: "/images/daybook/cover.webp", width: 1400, height: 1050 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sojib Ahmed — Full-Stack Web & App Developer",
     description:
       "Full-stack web apps, fintech platforms, eCommerce systems, and native desktop & Android software.",
-    images: ["/images/daybook/cover.webp"],
   },
 };
 

@@ -319,7 +319,7 @@ export function Work() {
                       <span>{proj.year}</span>
                       <span>{proj.status}</span>
                     </div>
-                    <h4>{proj.title}</h4>
+                    <h3>{proj.title}</h3>
                     <p>{proj.description}</p>
                   </div>
                   <Link className="go" href={proj.href}>
