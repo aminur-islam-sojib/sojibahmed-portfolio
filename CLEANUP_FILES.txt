@@ -1,0 +1,18 @@
+Delete these replaced/unused files from your local repo after extracting:
+- src/data/case-studies.ts  (replaced by src/data/case-studies/)
+- public/images/softvence_logo (1).svg  (renamed to personal_projects_logo.svg)
+- public/images/work-1.webp
+- public/images/work-2.webp
+- public/images/work-3.webp
+- public/images/work-4.webp
+- public/images/work-5.webp
+- public/images/daybook/website-hero.webp
+- public/images/drivesync/add-menu.webp
+- public/images/mashjid-hisab/dashboard-full.webp
+- public/images/mashjid-hisab/landing.webp
+- public/images/stylqo/admin-shipping.webp
+- public/images/voice-typer/pill-vscode.webp
+
+Then run:
+  npm install
+  npm run build

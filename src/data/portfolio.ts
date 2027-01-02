@@ -78,9 +78,9 @@ export const SITE = {
   timezone: "Asia/Dhaka",
   availability: "Sojib Ahmed · Open to remote full-stack roles, Feb 2027",
   contactNote:
-    "Open to senior product design roles from Feb 2027, in Dhaka or remote. I reply within a day.",
+    "Open to full-stack engineering roles & freelance projects from Feb 2027, in Dhaka or remote. I reply within a day.",
   credit:
-    "Open to senior product design roles from Feb 2027, in Dhaka or remote. I reply within a day.",
+    "Open to full-stack engineering roles & freelance projects from Feb 2027, in Dhaka or remote. I reply within a day.",
   copyright: "© 2026 Sojib Ahmed",
   portrait: "/images/portrait.webp",
   portraitAlt: "Sojib Ahmed, eyes closed, looking up",
@@ -100,7 +100,7 @@ export const HERO_CHIPS: HeroChip[] = [
     className: "c1",
     delay: ".6s",
     glyph: "✦",
-    label: "Fronetend + Backend",
+    label: "Frontend + Backend",
   },
   {
     id: "shipping",
@@ -283,7 +283,7 @@ export const ROLES: ExperienceRole[] = [
     mobileGradient: "linear-gradient(150deg,#3754FA,#14248F)",
     about: XINFO["Personal Projects"][1],
     mainProject: XINFO["Personal Projects"][2],
-    logoSrc: "/images/softvence_logo%20(1).svg",
+    logoSrc: "/images/personal_projects_logo.svg",
   },
   {
     co: "BSc in CSE",
@@ -553,7 +553,7 @@ export const MAP_DOTS: [number, number][] = [[134.3, 11.0], [151.4, 11.0], [160.
 
 export const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/aminur-islam-sojib/" },
-  { label: "GitHub", href: "http://github.com/aminur-islam-sojib/" },
+  { label: "GitHub", href: "https://github.com/aminur-islam-sojib/" },
   { label: "Whatsapp", href: "https://wa.me/8801522110607" },
   { label: "Read.cv", href: "#" },
 ];
