@@ -254,7 +254,7 @@ export function Work() {
     <section id="work" ref={secRef} data-wv={SITE.wvDefault}>
       <div className="stk" ref={stkRef}>
         <div id="ww" ref={wwRef}>
-          <h2 className="wh" ref={whRef}>
+          <h2 className="wh capitalize" ref={whRef}>
             Selected work
           </h2>
           <p className="wsub">

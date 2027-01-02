@@ -109,7 +109,7 @@ export function PeopleMap() {
     <section id="people" ref={secRef}>
       <div className="stk" ref={stkRef}>
         <div className="pmh">
-          <h2>
+          <h2 className=" capitalize">
             Trusted by teams
             <br />
             <span>in six cities.</span>
