@@ -5,6 +5,9 @@ export const drivesyncCaseStudy: CaseStudy = {
   index: "02",
   title: "DriveSync: many Google Drive accounts in one file manager",
   shortTitle: "DriveSync",
+  seoTitle: "DriveSync — Multi-Account Google Drive Manager",
+  seoDescription:
+    "Case study for DriveSync, a live open-source tool managing up to 9 Google Drive accounts from one clean interface.",
   subtitle:
     "A free, open-source web app that connects several Google Drive accounts and S3 storage into one unified workspace.",
   accent: "#1D5EE6",

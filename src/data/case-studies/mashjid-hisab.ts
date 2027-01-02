@@ -5,6 +5,9 @@ export const mashjidHisabCaseStudy: CaseStudy = {
   index: "03",
   title: "Mashjid Hisab: turning fragile mosque bookkeeping into verifiable amanah",
   shortTitle: "Mashjid Hisab",
+  seoTitle: "Mashjid Hisab — Mosque Accounting Software",
+  seoDescription:
+    "Case study for Mashjid Hisab, a live mosque accounting and management web app powered by 28 database models for transparent tracking.",
   subtitle:
     "A multi-tenant mosque management and financial governance platform with dual-control approvals, restricted fund isolation, and public receipt verification.",
   accent: "#0A6B4D",

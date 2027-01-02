@@ -41,7 +41,7 @@ export function CaseStudyNext({
             <div className="cs-next-preview">
               <img
                 src={nextStudy.coverImage}
-                alt={`${nextStudy.shortTitle} cover preview`}
+                alt={`${nextStudy.shortTitle} case study preview`}
                 loading="lazy"
               />
             </div>

@@ -26,24 +26,25 @@ export async function generateMetadata({
   if (!study) {
     return { title: `Case Study Not Found` };
   }
-  const title = `${study.shortTitle} — Case Study`;
+  const title = study.seoTitle ?? `${study.shortTitle} — Case Study`;
+  const description = study.seoDescription ?? study.summary;
   return {
     title,
-    description: study.summary,
+    description,
     alternates: {
       canonical: `/case-study/${study.slug}`,
     },
     openGraph: {
       type: "article",
       title: `${title} | ${SITE.name}`,
-      description: study.summary,
+      description,
       url: `${SITE_URL}/case-study/${study.slug}`,
       images: [{ url: study.coverImage, width: 1400, height: 1050 }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${SITE.name}`,
-      description: study.summary,
+      description,
       images: [study.coverImage],
     },
   };

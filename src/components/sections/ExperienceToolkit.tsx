@@ -528,7 +528,7 @@ export function ExperienceToolkit() {
             <span className="dr" />
             <span className="gd" />
             <span className="lg">
-              <img src={SITE.portrait} alt="Sojib" />
+              <img src={SITE.portrait} alt={SITE.name} />
             </span>
           </div>
 

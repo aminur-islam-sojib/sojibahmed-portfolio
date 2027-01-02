@@ -59,6 +59,8 @@ export interface CaseStudy {
   index: string;
   title: string;
   shortTitle: string;
+  seoTitle?: string;
+  seoDescription?: string;
   subtitle: string;
   accent: string;
   accentSoft: string;

@@ -124,8 +124,6 @@ export function Footer() {
         <div>
           <h3>Contact</h3>
           <a href={`mailto:${SITE.email}`}>Email</a>
-          <a href="#">Resume (PDF)</a>
-          <a href="#">Book a call</a>
           <a href="#top" onClick={handleBackToTop}>
             Back to top ↑
           </a>

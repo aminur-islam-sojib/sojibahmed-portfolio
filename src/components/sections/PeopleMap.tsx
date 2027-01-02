@@ -166,10 +166,10 @@ export function PeopleMap() {
               className="ppc"
               style={{ "--pc": t.color } as React.CSSProperties}
             >
-              <img src={t.image} alt={t.name} />
+              <img src={t.image} alt={t.name} loading="lazy" decoding="async" />
               <q>“{t.quote}”</q>
               <div className="pw2">
-                <img src={t.image} alt="" />
+                <img src={t.image} alt="" loading="lazy" decoding="async" />
                 <div>
                   <b>{t.name}</b>
                   <small>{t.role}</small>

@@ -31,11 +31,11 @@ const bgDisplay = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://sojibahmed.xyz"),
   title: {
-    default: "Sojib Ahmed — Full-Stack Web & App Developer",
+    default: "Sojib Ahmed — Full-Stack Next.js & SaaS Developer",
     template: "%s | Sojib Ahmed",
   },
   description:
-    "Aminur Islam Sojib (Sojib Ahmed) builds full-stack web apps, fintech platforms, eCommerce systems, and native desktop & Android software in Dhaka, Bangladesh.",
+    "Aminur Islam Sojib is a full-stack Next.js & TypeScript developer in Dhaka, Bangladesh building SaaS MVPs, fintech apps, eCommerce, and native desktop tools.",
   alternates: {
     canonical: "/",
   },
@@ -43,15 +43,15 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://sojibahmed.xyz",
     siteName: "Sojib Ahmed",
-    title: "Sojib Ahmed — Full-Stack Web & App Developer",
+    title: "Sojib Ahmed — Full-Stack Next.js & SaaS Developer",
     description:
-      "Full-stack web apps, fintech platforms, eCommerce systems, and native desktop & Android software.",
+      "Aminur Islam Sojib is a full-stack Next.js & TypeScript developer in Dhaka, Bangladesh building SaaS MVPs, fintech apps, eCommerce, and native desktop tools.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sojib Ahmed — Full-Stack Web & App Developer",
+    title: "Sojib Ahmed — Full-Stack Next.js & SaaS Developer",
     description:
-      "Full-stack web apps, fintech platforms, eCommerce systems, and native desktop & Android software.",
+      "Aminur Islam Sojib is a full-stack Next.js & TypeScript developer in Dhaka, Bangladesh building SaaS MVPs, fintech apps, eCommerce, and native desktop tools.",
   },
 };
 

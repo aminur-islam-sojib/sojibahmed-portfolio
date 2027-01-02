@@ -22,7 +22,14 @@ export function MobileWork() {
               style={{ top: `${78 + i * 12}px` }}
             >
               <div className="im">
-                <img src={p.image} alt={p.title} />
+                <img
+                  src={p.image}
+                  alt={`${p.title} — ${p.category} ${p.platform} preview`}
+                  width={1400}
+                  height={1050}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="badge">
                   <b>{p.metric}</b>
                   <small>{p.metricLabel}</small>

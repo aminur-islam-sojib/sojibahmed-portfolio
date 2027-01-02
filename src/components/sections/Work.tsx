@@ -309,6 +309,10 @@ export function Work() {
                     className="cph"
                     src={proj.image}
                     alt={`${proj.title} shown in use`}
+                    width={1400}
+                    height={1050}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="bd">
