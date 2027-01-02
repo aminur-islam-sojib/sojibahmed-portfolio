@@ -5,6 +5,9 @@ export const voiceTyperCaseStudy: CaseStudy = {
   index: "05",
   title: "Voice Typer: 100% offline English & বাংলা voice typing for Linux",
   shortTitle: "Voice Typer",
+  seoTitle: "Voice Typer — Offline Bangla & English Dictation",
+  seoDescription:
+    "Case study for Voice Typer, a 100% offline Linux voice typing app for English and Bangla with 13× faster inference and a 3.25 MiB .deb installer.",
   subtitle:
     "A 3.25 MiB universal dictation desktop app built with Tauri v2, Rust, React, TypeScript, and Telegram's open-source TinyASR engine — zero GPU, zero cloud API.",
   accent: "#5B4AE6",

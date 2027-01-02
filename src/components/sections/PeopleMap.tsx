@@ -109,7 +109,7 @@ export function PeopleMap() {
     <section id="people" ref={secRef}>
       <div className="stk" ref={stkRef}>
         <div className="pmh">
-          <h2 className=" capitalize">
+          <h2>
             Trusted by teams
             <br />
             <span>in six cities.</span>
@@ -166,10 +166,10 @@ export function PeopleMap() {
               className="ppc"
               style={{ "--pc": t.color } as React.CSSProperties}
             >
-              <img src={t.image} alt={t.name} />
+              <img src={t.image} alt={t.name} loading="lazy" decoding="async" />
               <q>“{t.quote}”</q>
               <div className="pw2">
-                <img src={t.image} alt="" />
+                <img src={t.image} alt="" loading="lazy" decoding="async" />
                 <div>
                   <b>{t.name}</b>
                   <small>{t.role}</small>

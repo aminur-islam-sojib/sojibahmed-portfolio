@@ -146,6 +146,10 @@ export function CaseStudyHero({ study, onOpenImage }: CaseStudyHeroProps) {
             <motion.img
               src={study.coverImage}
               alt={`${study.shortTitle} product showcase`}
+              width={1400}
+              height={1050}
+              fetchPriority="high"
+              decoding="sync"
               style={{ y: heroImgY, scale: heroImgScale }}
             />
             <span className="cs-hero-zoom-hint">Click to inspect ↗</span>

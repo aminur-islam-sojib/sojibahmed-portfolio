@@ -86,7 +86,14 @@ export function Contact() {
     <section id="contact" ref={secRef}>
       <div className="stk">
         <div className="cav" ref={cavRef}>
-          <img src={SITE.portrait} alt={SITE.name} />
+          <img
+            src={SITE.portrait}
+            alt={SITE.name}
+            width={1200}
+            height={1200}
+            loading="lazy"
+            decoding="async"
+          />
           <i />
         </div>
 
@@ -107,9 +114,6 @@ export function Contact() {
             >
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg>
-          </a>
-          <a className="btn o" href="#">
-            Book a 20-min call
           </a>
         </div>
 

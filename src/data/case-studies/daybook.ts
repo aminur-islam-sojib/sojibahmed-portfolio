@@ -5,6 +5,9 @@ export const daybookCaseStudy: CaseStudy = {
   index: "01",
   title: "DayBook: rebuilding a 35 MB expense tracker as a 1.74 MB native app",
   shortTitle: "DayBook",
+  seoTitle: "DayBook — Open Source Offline Android Finance App",
+  seoDescription:
+    "Case study for DayBook, a live open-source offline personal finance app for Android built with Kotlin & Jetpack Compose, slimmed from 35 MB to 1.74 MB.",
   subtitle:
     "An open-source Android app for tracking daily expenses, income, transfers, and loans across cash, card, bKash, and Nagad.",
   accent: "#F2541B",

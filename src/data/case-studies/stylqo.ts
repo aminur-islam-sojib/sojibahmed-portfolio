@@ -5,6 +5,9 @@ export const stylqoCaseStudy: CaseStudy = {
   index: "04",
   title: "STYLQO: Cash-on-Delivery apparel retail built for Bangladesh",
   shortTitle: "STYLQO",
+  seoTitle: "STYLQO — Full-Stack Clothing eCommerce Platform",
+  seoDescription:
+    "Case study for STYLQO, a modern clothing eCommerce platform engineered with 18 data models and a custom Next.js storefront.",
   subtitle:
     "A full-stack clothing storefront and operations dashboard on Next.js 16, React 19, Prisma 7, and PostgreSQL — built for guest COD checkout and zero-code campaign control.",
   accent: "#3A2213",

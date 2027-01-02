@@ -541,7 +541,6 @@ export const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/aminur-islam-sojib/" },
   { label: "GitHub", href: "https://github.com/aminur-islam-sojib/" },
   { label: "Whatsapp", href: "https://wa.me/8801522110607" },
-  { label: "Read.cv", href: "#" },
 ];
 
 export const FOOTER_WORK_LINKS = [

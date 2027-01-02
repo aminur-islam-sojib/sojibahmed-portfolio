@@ -143,7 +143,13 @@ export function Hero() {
     <section id="home" ref={secRef} className={mode === 1 ? "cm" : undefined}>
       <div className="stk">
         <div className="bw" ref={bwRef} aria-hidden="true" />
-        <img className="pt" src={SITE.portrait} alt={SITE.portraitAlt} />
+        <img
+          className="pt"
+          src={SITE.portrait}
+          alt={SITE.portraitAlt}
+          fetchPriority="high"
+          decoding="sync"
+        />
 
         <div className="tg" role="group" aria-label="Role view toggle">
           <button

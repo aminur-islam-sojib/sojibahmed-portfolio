@@ -473,7 +473,7 @@ export function ExperienceToolkit() {
           ))}
         </div>
 
-        <div className="skh capitalize" ref={skhRef}>
+        <div className="skh" ref={skhRef}>
           <span>My toolkit</span>the tools I design and ship with.
         </div>
 
@@ -506,7 +506,7 @@ export function ExperienceToolkit() {
           </b>
         </div>
 
-        <div className="xh capitalize" ref={xhRef}>
+        <div className="xh" ref={xhRef}>
           <span>My experience</span>Where I’ve worked, and what I shipped.
         </div>
 
@@ -528,7 +528,7 @@ export function ExperienceToolkit() {
             <span className="dr" />
             <span className="gd" />
             <span className="lg">
-              <img src={SITE.portrait} alt="Sojib" />
+              <img src={SITE.portrait} alt={SITE.name} />
             </span>
           </div>
 

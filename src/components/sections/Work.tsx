@@ -254,7 +254,7 @@ export function Work() {
     <section id="work" ref={secRef} data-wv={SITE.wvDefault}>
       <div className="stk" ref={stkRef}>
         <div id="ww" ref={wwRef}>
-          <h2 className="wh capitalize" ref={whRef}>
+          <h2 className="wh" ref={whRef}>
             Selected work
           </h2>
           <p className="wsub">
@@ -309,6 +309,10 @@ export function Work() {
                     className="cph"
                     src={proj.image}
                     alt={`${proj.title} shown in use`}
+                    width={1400}
+                    height={1050}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="bd">
@@ -319,7 +323,7 @@ export function Work() {
                       <span>{proj.year}</span>
                       <span>{proj.status}</span>
                     </div>
-                    <h4>{proj.title}</h4>
+                    <h3>{proj.title}</h3>
                     <p>{proj.description}</p>
                   </div>
                   <Link className="go" href={proj.href}>
