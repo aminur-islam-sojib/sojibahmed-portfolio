@@ -136,6 +136,22 @@ export const PROJECTS: Project[] = [
     image: "/images/daybook/cover.webp",
     href: "/case-study/daybook",
   },
+    {
+    id: "voice-typer",
+    color: "#5B4AE6",
+    gradient: ["#38BDF8", "#11102A", "#7C3AED"],
+    title: "Voice Typer",
+    category: "Desktop · Rust",
+    platform: "Linux (Tauri v2)",
+    year: "2026",
+    status: "Live · Open source",
+    description:
+      "100% offline English & বাংলা voice typing for Linux powered by Tauri v2, Rust, and TinyASR.",
+    metric: "13× faster",
+    metricLabel: "3.25 MiB .deb installer",
+    image: "/images/voice-typer/cover.webp",
+    href: "/case-study/voice-typer",
+  },
   {
     id: "drivesync",
     color: "#1D5EE6",
@@ -184,37 +200,7 @@ export const PROJECTS: Project[] = [
     image: "/images/stylqo/cover.webp",
     href: "/case-study/stylqo",
   },
-  {
-    id: "voice-typer",
-    color: "#5B4AE6",
-    gradient: ["#38BDF8", "#11102A", "#7C3AED"],
-    title: "Voice Typer",
-    category: "Desktop · Rust",
-    platform: "Linux (Tauri v2)",
-    year: "2026",
-    status: "Live · Open source",
-    description:
-      "100% offline English & বাংলা voice typing for Linux powered by Tauri v2, Rust, and TinyASR.",
-    metric: "13× faster",
-    metricLabel: "3.25 MiB .deb installer",
-    image: "/images/voice-typer/cover.webp",
-    href: "/case-study/voice-typer",
-  },
-  {
-    id: "dabbawise",
-    color: "#C9406C",
-    gradient: ["#FF9DBD", "#7E1F42", "#B8395F"],
-    title: "Dabbawise",
-    category: "Food",
-    platform: "Mobile",
-    year: "2023",
-    status: "Side project",
-    description: "Weekly tiffin plans you can pause or swap in one tap.",
-    metric: "1,200",
-    metricLabel: "Beta users",
-    image: "/images/work-6.webp",
-    href: "#",
-  },
+
 ];
 
 export const XLOGO: string[] = [
